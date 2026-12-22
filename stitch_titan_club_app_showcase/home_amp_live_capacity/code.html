@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Titan Club - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#111317",
+                      "on-primary-fixed-variant": "#5d4201",
+                      "on-secondary": "#2d3038",
+                      "on-secondary-container": "#b3b5be",
+                      "surface-variant": "#333539",
+                      "tertiary-fixed": "#dfe2ee",
+                      "secondary-container": "#44474f",
+                      "surface-bright": "#37393e",
+                      "on-tertiary": "#2c3039",
+                      "primary-fixed": "#ffdea5",
+                      "secondary": "#c4c6d0",
+                      "tertiary-fixed-dim": "#c3c6d2",
+                      "inverse-on-surface": "#2f3035",
+                      "surface-container-low": "#1a1c20",
+                      "on-tertiary-fixed": "#181c24",
+                      "primary-fixed-dim": "#e9c176",
+                      "error-container": "#93000a",
+                      "on-surface-variant": "#d1c5b4",
+                      "surface-dim": "#111317",
+                      "on-secondary-fixed-variant": "#44474f",
+                      "tertiary": "#c3c6d2",
+                      "background": "#111317",
+                      "surface-tint": "#e9c176",
+                      "tertiary-container": "#a2a5b0",
+                      "outline": "#9a8f80",
+                      "primary": "#e9c176",
+                      "inverse-surface": "#e2e2e8",
+                      "secondary-fixed": "#e0e2ec",
+                      "on-error-container": "#ffdad6",
+                      "inverse-primary": "#775a19",
+                      "on-surface": "#e2e2e8",
+                      "on-primary": "#412d00",
+                      "surface-container": "#1e2024",
+                      "secondary-fixed-dim": "#c4c6d0",
+                      "on-primary-fixed": "#261900",
+                      "surface-container-high": "#282a2e",
+                      "on-tertiary-fixed-variant": "#434750",
+                      "surface-container-lowest": "#0c0e12",
+                      "on-primary-container": "#4e3700",
+                      "on-background": "#e2e2e8",
+                      "on-secondary-fixed": "#191c22",
+                      "primary-container": "#c5a059",
+                      "on-error": "#690005",
+                      "error": "#ffb4ab",
+                      "outline-variant": "#4e4639",
+                      "on-tertiary-container": "#373b44",
+                      "surface-container-highest": "#333539"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "margin-mobile": "20px",
+                      "margin-desktop": "64px",
+                      "xl": "40px",
+                      "unit": "4px",
+                      "md": "16px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Sora"
+                      ],
+                      "data-point": [
+                              "Sora"
+                      ],
+                      "display-lg-mobile": [
+                              "Sora"
+                      ],
+                      "headline-md": [
+                              "Sora"
+                      ],
+                      "label-caps": [
+                              "Sora"
+                      ],
+                      "body-lg": [
+                              "Sora"
+                      ],
+                      "body-md": [
+                              "Sora"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-point": [
+                              "20px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Custom Scrollbar for a premium feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface'); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-variant'); 
+            border-radius: theme('borderRadius.full');
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.secondary-container'); 
+        }
+      </style>
+</head>
+<body class="pb-[100px] md:pb-0 md:pt-[100px]">
+<!-- TopAppBar (Web & Mobile) -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface bg-surface-container-low flex items-center justify-between px-margin-mobile py-sm w-full md:px-margin-desktop md:py-md">
+<div class="flex items-center gap-sm">
+<img alt="Member Profile" class="w-10 h-10 rounded-full object-cover border border-surface-variant cursor-pointer hover:opacity-80 transition-opacity active:scale-95 transition-transform" data-alt="A small, high-quality, circular profile picture of an athletic individual in a dark, moody gym environment. The lighting is cinematic with subtle gold accents highlighting the subject's face against a deep graphite background. The mood is focused and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRrtsseBeS6kY0aL-z5OrXKaXgiRJPtAlI7X6ypP9BKTS1YWQ-uFaOsIoesoBc68Ybs6jglCC7qjDeDrnx6ysekI8X8jAPx1p0-EqaMKO5ZdBF22XbOrx-A-z36dBKzjAhDfoLmYTg01TDZggLAmUHrJFfQ095EGX3bupNryhgWS5HG2unu6Ve0mLuENAlYI_KDz3wfsJ52245rgZzFKYqgKpm1aCXPA2s45t_s0n7-9so2UBvt9sdpw"/>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile uppercase tracking-widest text-primary text-center">
+            TITAN CLUB
+        </div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary dark:text-primary cursor-pointer hover:opacity-80 transition-opacity active:scale-95 transition-transform" style="font-size: 28px;">notifications</span>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-24 px-margin-mobile md:px-margin-desktop md:pt-10 max-w-[1440px] mx-auto grid grid-cols-4 md:grid-cols-12 gap-gutter">
+<!-- Welcome Header -->
+<div class="col-span-4 md:col-span-12 mt-md mb-lg">
+<h1 class="font-headline-md text-headline-md text-on-surface">Welcome Back, Titan</h1>
+</div>
+<!-- Left Column (Mobile: Full, Desktop: 4 cols) -->
+<div class="col-span-4 md:col-span-4 flex flex-col gap-lg">
+<!-- Digital QR Membership Pass -->
+<div class="bg-[#1A1D24] border border-[#2A2E37] rounded-xl p-lg flex flex-col items-center justify-center relative overflow-hidden group">
+<!-- Subtle Gold Glow Background -->
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-transparent pointer-events-none"></div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-md tracking-wider">MEMBER ACCESS</div>
+<!-- QR Code Container with Gold Corners -->
+<div class="relative p-sm bg-surface rounded-lg border border-surface-variant mb-md">
+<!-- Decorative Corners -->
+<div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-primary-container rounded-tl-sm"></div>
+<div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-primary-container rounded-tr-sm"></div>
+<div class="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-primary-container rounded-bl-sm"></div>
+<div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-primary-container rounded-br-sm"></div>
+<img alt="QR Code" class="w-48 h-48 object-cover rounded-sm" data-alt="A clean, high-contrast, minimalist QR code designed for a dark mode interface. The QR code is rendered in off-white against a deep matte graphite background. The design is sharp, precise, and tech-forward, embodying a quiet luxury aesthetic without any messy borders or artifacts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Ojihe9-K3BKT6-OXNw-wq3dFLABeEL-YCZbFNM7hsW7a47wzU-sSxoT1rqEaM6GOBAYpyobwwq4-_BhbXQitD5Gr3oA6KIWXv2rTIYnSWrEmAtvYACp3LxjUI0OijLaF8tTHW46gTTzsP0APIPl3dQXVHNOX4b0OQf0l8gONPFRiqS0FHjMblbaLknYhuyN0OU6tsLzUJkQgQxKLV28L0HeM83cCQWCP0C5pl__h59tryIEEWITcEg"/>
+</div>
+<div class="font-body-md text-body-md text-on-surface text-center">ELITE TIER</div>
+<div class="font-label-caps text-label-caps text-primary-container mt-xs">ID: TC-84920</div>
+</div>
+<!-- Today's Workout Summary Tile -->
+<div class="bg-[#1A1D24] border border-[#2A2E37] rounded-xl p-md">
+<div class="flex justify-between items-center mb-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TODAY'S PROTOCOL</span>
+<span class="material-symbols-outlined text-primary-container text-[18px]">fitness_center</span>
+</div>
+<div class="font-data-point text-data-point text-on-surface mb-xs">Hypertrophy Chest &amp; Back</div>
+<div class="font-body-md text-body-md text-on-surface-variant mb-md">Est. Duration: 65 min</div>
+<div class="space-y-sm">
+<div class="flex justify-between items-center py-xs border-b border-[#2A2E37]">
+<span class="font-body-md text-body-md text-on-surface">Bench Press</span>
+<span class="font-body-md text-body-md text-on-surface-variant">4 x 8-10</span>
+</div>
+<div class="flex justify-between items-center py-xs border-b border-[#2A2E37]">
+<span class="font-body-md text-body-md text-on-surface">Pull-Ups</span>
+<span class="font-body-md text-body-md text-on-surface-variant">4 x 10-12</span>
+</div>
+<div class="flex justify-between items-center py-xs border-b border-[#2A2E37]">
+<span class="font-body-md text-body-md text-on-surface">Incline DB Press</span>
+<span class="font-body-md text-body-md text-on-surface-variant">3 x 12</span>
+</div>
+</div>
+<button class="w-full mt-md bg-transparent border border-primary-container text-primary-container font-label-caps text-label-caps py-sm rounded-lg hover:bg-primary-container/10 transition-colors">START SESSION</button>
+</div>
+</div>
+<!-- Right Column (Mobile: Full, Desktop: 8 cols) -->
+<div class="col-span-4 md:col-span-8 flex flex-col gap-lg">
+<!-- Live Gym Capacity Ring Gauge -->
+<div class="bg-[#1A1D24] border border-[#2A2E37] rounded-xl p-lg flex flex-col justify-center items-center h-full min-h-[300px] relative">
+<div class="absolute top-md left-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">FACILITY STATUS</span>
+</div>
+<div class="absolute top-md right-md flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-primary-container">LIVE</span>
+</div>
+<!-- Custom SVG Ring Gauge -->
+<div class="relative w-48 h-48 mb-md">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<!-- Background Ring -->
+<circle cx="50" cy="50" fill="none" r="45" stroke="#2A2E37" stroke-width="6"></circle>
+<!-- Progress Ring (38%) -->
+<circle class="transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" r="45" stroke="#C5A059" stroke-dasharray="282.74" stroke-dashoffset="175.3" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<!-- Center Content -->
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-on-surface">38<span class="text-[24px] text-on-surface-variant">%</span></span>
+</div>
+</div>
+<div class="font-data-point text-data-point text-on-surface mb-xs">Ideal Time to Train</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-center max-w-[280px]">Squat racks and primary benches are currently available. Peak hours begin at 17:00.</div>
+</div>
+<!-- Recent Activity Mini Chart (Placeholder for visual balance) -->
+<div class="bg-[#1A1D24] border border-[#2A2E37] rounded-xl p-md flex flex-col justify-between h-48">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-md">WEEKLY VOLUME TREND</div>
+<div class="flex-grow flex items-end gap-2 px-sm">
+<div class="w-full bg-[#2A2E37] rounded-t-sm h-[40%] hover:bg-primary-container/50 transition-colors"></div>
+<div class="w-full bg-[#2A2E37] rounded-t-sm h-[60%] hover:bg-primary-container/50 transition-colors"></div>
+<div class="w-full bg-[#2A2E37] rounded-t-sm h-[30%] hover:bg-primary-container/50 transition-colors"></div>
+<div class="w-full bg-primary-container/80 rounded-t-sm h-[85%] relative group cursor-pointer">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-[#2A2E37] border border-primary-container/30 px-2 py-1 rounded text-[10px] text-on-surface opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Today: 12.4k lbs</div>
+</div>
+<div class="w-full bg-[#2A2E37] rounded-t-sm h-[10%] hover:bg-primary-container/50 transition-colors"></div>
+<div class="w-full bg-[#2A2E37] rounded-t-sm h-[50%] hover:bg-primary-container/50 transition-colors"></div>
+<div class="w-full bg-[#2A2E37] rounded-t-sm h-[20%] hover:bg-primary-container/50 transition-colors"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface dark:bg-surface bg-surface-container flat no shadows flex justify-around items-center h-20 px-margin-mobile border-t border-surface-variant md:hidden">
+<a class="flex flex-col items-center justify-center text-primary hover:text-primary transition-colors active:scale-90 duration-200 w-1/4" href="#">
+<span class="material-symbols-outlined" data-weight="fill">dashboard</span>
+<span class="font-label-caps text-label-caps mt-1 text-[10px]">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-50 hover:text-primary transition-colors active:scale-90 duration-200 w-1/4" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-caps text-label-caps mt-1 text-[10px]">Booking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-50 hover:text-primary transition-colors active:scale-90 duration-200 w-1/4" href="#">
+<span class="material-symbols-outlined">local_bar</span>
+<span class="font-label-caps text-label-caps mt-1 text-[10px]">Fuel Bar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-50 hover:text-primary transition-colors active:scale-90 duration-200 w-1/4" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-caps text-label-caps mt-1 text-[10px]">Analytics</span>
+</a>
+</nav>
+<!-- Desktop Side Nav Spacer (Hidden on Mobile) - Simulating the space if there was a full side nav, but keeping it minimalist as requested per top nav blueprint -->
+<!-- The blueprint specifies TopAppBar and BottomNavBar, so we stick to that structure for the shell. -->
+</body></html>

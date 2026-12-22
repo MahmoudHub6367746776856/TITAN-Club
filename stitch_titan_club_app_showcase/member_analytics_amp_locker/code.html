@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Member Analytics - Titan Club</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#111317",
+                        "on-primary-fixed-variant": "#5d4201",
+                        "on-secondary": "#2d3038",
+                        "on-secondary-container": "#b3b5be",
+                        "surface-variant": "#333539",
+                        "tertiary-fixed": "#dfe2ee",
+                        "secondary-container": "#44474f",
+                        "surface-bright": "#37393e",
+                        "on-tertiary": "#2c3039",
+                        "primary-fixed": "#ffdea5",
+                        "secondary": "#c4c6d0",
+                        "tertiary-fixed-dim": "#c3c6d2",
+                        "inverse-on-surface": "#2f3035",
+                        "surface-container-low": "#1a1c20",
+                        "on-tertiary-fixed": "#181c24",
+                        "primary-fixed-dim": "#e9c176",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#d1c5b4",
+                        "surface-dim": "#111317",
+                        "on-secondary-fixed-variant": "#44474f",
+                        "tertiary": "#c3c6d2",
+                        "background": "#111317",
+                        "surface-tint": "#e9c176",
+                        "tertiary-container": "#a2a5b0",
+                        "outline": "#9a8f80",
+                        "primary": "#e9c176",
+                        "inverse-surface": "#e2e2e8",
+                        "secondary-fixed": "#e0e2ec",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#775a19",
+                        "on-surface": "#e2e2e8",
+                        "on-primary": "#412d00",
+                        "surface-container": "#1e2024",
+                        "secondary-fixed-dim": "#c4c6d0",
+                        "on-primary-fixed": "#261900",
+                        "surface-container-high": "#282a2e",
+                        "on-tertiary-fixed-variant": "#434750",
+                        "surface-container-lowest": "#0c0e12",
+                        "on-primary-container": "#4e3700",
+                        "on-background": "#e2e2e8",
+                        "on-secondary-fixed": "#191c22",
+                        "primary-container": "#c5a059",
+                        "on-error": "#690005",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#4e4639",
+                        "on-tertiary-container": "#373b44",
+                        "surface-container-highest": "#333539"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "xl": "40px",
+                        "unit": "4px",
+                        "md": "16px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Sora"],
+                        "data-point": ["Sora"],
+                        "display-lg-mobile": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "label-caps": ["Sora"],
+                        "body-lg": ["Sora"],
+                        "body-md": ["Sora"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "data-point": ["20px", { "lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Sora', sans-serif; background-color: #111317; color: #e2e2e8; }
+        
+        /* Shimmer Effect for VIP Card */
+        .gold-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .gold-shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(233, 193, 118, 0) 0%,
+                rgba(233, 193, 118, 0.05) 50%,
+                rgba(233, 193, 118, 0) 100%
+            );
+            transform: rotate(30deg);
+            animation: shimmer 8s infinite linear;
+            pointer-events: none;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+
+        /* Chart Styles */
+        .chart-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
+            background: linear-gradient(to top, rgba(233, 193, 118, 0.05), transparent);
+            border-bottom: 1px solid #2A2E37;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 20px;
+        }
+        .chart-line {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #e2e2e8; /* Off-White line */
+            stroke-width: 2;
+            vector-effect: non-scaling-stroke;
+        }
+        .chart-point {
+            fill: #e9c176; /* Gold points */
+            r: 4;
+            transition: r 0.2s;
+        }
+        .chart-point:hover {
+            r: 6;
+            cursor: pointer;
+        }
+        
+        /* Interactive inner glow for buttons */
+        .btn-glow {
+            transition: box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: inset 0 0 10px rgba(233, 193, 118, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pb-24 md:pb-0 pt-[72px]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface text-primary dark:text-primary font-headline-md text-headline-md bg-surface-container-low flex items-center justify-between px-margin-mobile py-sm h-[72px]">
+<div class="flex items-center gap-md">
+<img alt="Member Profile" class="w-10 h-10 rounded-full object-cover border border-surface-variant cursor-pointer hover:opacity-80 transition-opacity active:scale-95 transition-transform" data-alt="A small, circular profile picture of an elite athlete in a dimly lit, high-end gym environment, emphasizing a moody, athletic opulence aesthetic with stark shadows and subtle gold highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB24dJFrmTGRqoZ0vRjPQZQvs10GiQLv2wgAgu4ef9SgLt2u_zU0XkVW6MrLV-UsUPYTslRyzhWretgA1N4TDNXez-xOI4ZdTu4SDOVHDmV8ZOSRvBOVqsjdQQ_c9-A_ZgFIC77eA41iOa4g-jSgQnlrigTi03JErVS4OWx1bdAdrojoR0TlGjTuzcckLTGAVr7reXWxmbd1Ah2ruLoNl49rm1TxlzS3nTllFyNXltcrk7JeJ4-Nfr9Og"/>
+</div>
+<div class="font-display-lg-mobile text-display-lg-mobile uppercase tracking-widest text-primary text-center flex-1">
+            TITAN CLUB
+        </div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined cursor-pointer hover:opacity-80 transition-opacity active:scale-95 transition-transform" data-icon="notifications">notifications</span>
+</div>
+</header>
+<main class="flex-1 px-margin-mobile md:px-margin-desktop py-xl max-w-7xl mx-auto w-full space-y-xl">
+<header class="mb-lg">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background">Analytics</h1>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg auto-rows-min">
+<!-- VIP Status Card (Spans full on mobile, 4 cols on desktop) -->
+<div class="md:col-span-4 bg-[#1A1D24] border border-[#2A2E37] rounded-lg p-lg flex flex-col justify-between gold-shimmer h-full">
+<div>
+<div class="flex justify-between items-start mb-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Membership Tier</span>
+<div class="bg-primary/10 rounded-sm px-2 py-1">
+<span class="font-label-caps text-label-caps text-primary">ELITE STATUS</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-primary mb-xs">Titan Reserve VIP</h2>
+<p class="font-body-md text-body-md text-on-secondary-container">Member since 2021</p>
+</div>
+<div class="mt-xl">
+<div class="flex justify-between items-center border-t border-[#2A2E37] pt-md">
+<span class="font-body-md text-body-md text-on-secondary-container">Next Renewal</span>
+<span class="font-data-point text-data-point text-on-background">Oct 2024</span>
+</div>
+</div>
+</div>
+<!-- Active Locker (Spans full on mobile, 8 cols on desktop) -->
+<div class="md:col-span-8 bg-[#1A1D24] border border-[#2A2E37] rounded-lg p-lg flex flex-col justify-between">
+<div class="flex justify-between items-start mb-md">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest block mb-xs">Current Session</span>
+<h3 class="font-headline-md text-headline-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">lock</span>
+                            Locker #104 Active
+                        </h3>
+</div>
+<div class="bg-surface-container-high rounded-full w-12 h-12 flex items-center justify-center border border-[#2A2E37]">
+<span class="material-symbols-outlined text-on-surface-variant">nfc</span>
+</div>
+</div>
+<div class="mt-auto flex flex-col sm:flex-row gap-sm pt-xl">
+<button class="flex-1 bg-primary text-on-primary font-label-caps text-label-caps py-md px-lg rounded flex items-center justify-center gap-sm btn-glow hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">key</span>
+                        UNLOCK NOW
+                    </button>
+<button class="flex-1 bg-transparent border border-primary/20 text-primary font-label-caps text-label-caps py-md px-lg rounded flex items-center justify-center gap-sm btn-glow hover:bg-primary/5 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+                        OPTIONS
+                    </button>
+</div>
+</div>
+<!-- Progression Curves (Spans full width) -->
+<div class="md:col-span-12 bg-[#1A1D24] border border-[#2A2E37] rounded-lg p-lg">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-xl gap-md">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest block mb-xs">Performance Metrics</span>
+<h3 class="font-headline-md text-headline-md">Body Composition</h3>
+</div>
+<div class="flex gap-sm border border-[#2A2E37] rounded p-1 bg-surface-container-low">
+<button class="px-md py-xs font-label-caps text-label-caps rounded bg-[#2A2E37] text-on-background">1M</button>
+<button class="px-md py-xs font-label-caps text-label-caps rounded text-on-secondary-container hover:text-on-background transition-colors">3M</button>
+<button class="px-md py-xs font-label-caps text-label-caps rounded text-on-secondary-container hover:text-on-background transition-colors">YTD</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+<!-- Weight Chart -->
+<div>
+<div class="flex justify-between items-end mb-sm">
+<span class="font-body-md text-body-md text-on-secondary-container">Body Weight</span>
+<div class="text-right">
+<span class="font-data-point text-data-point text-on-background">184.2</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant ml-1">LBS</span>
+</div>
+</div>
+<div class="chart-container">
+<!-- SVG Chart Simulation -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="chart-line" d="M0,80 Q25,70 50,75 T100,50"></path>
+<circle class="chart-point" cx="0" cy="80"></circle>
+<circle class="chart-point" cx="50" cy="75"></circle>
+<circle class="chart-point" cx="100" cy="50"></circle>
+</svg>
+</div>
+<div class="flex justify-between mt-sm text-on-surface-variant font-label-caps text-[10px]">
+<span>AUG</span>
+<span>SEP</span>
+<span>OCT</span>
+</div>
+</div>
+<!-- Muscle Mass Chart -->
+<div>
+<div class="flex justify-between items-end mb-sm">
+<span class="font-body-md text-body-md text-on-secondary-container">Lean Mass</span>
+<div class="text-right">
+<span class="font-data-point text-data-point text-primary">+2.4%</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant ml-1">YOY</span>
+</div>
+</div>
+<div class="chart-container">
+<!-- SVG Chart Simulation -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="chart-line" d="M0,60 Q30,65 60,40 T100,20"></path>
+<circle class="chart-point" cx="0" cy="60"></circle>
+<circle class="chart-point" cx="60" cy="40"></circle>
+<circle class="chart-point" cx="100" cy="20"></circle>
+</svg>
+</div>
+<div class="flex justify-between mt-sm text-on-surface-variant font-label-caps text-[10px]">
+<span>AUG</span>
+<span>SEP</span>
+<span>OCT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Guest Pass Manager (Spans full on mobile, half on desktop) -->
+<div class="md:col-span-6 bg-[#1A1D24] border border-[#2A2E37] rounded-lg p-lg">
+<div class="flex justify-between items-center mb-xl">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Guest Privileges</span>
+<span class="font-data-point text-data-point text-primary">3 <span class="text-on-surface-variant text-sm font-normal">/ 5</span></span>
+</div>
+<div class="space-y-md mb-xl">
+<div class="flex justify-between items-center border-b border-[#2A2E37] pb-sm">
+<div class="flex items-center gap-md">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-body-md text-body-md">Available Passes</span>
+</div>
+<span class="font-body-md text-body-md text-on-secondary-container">3</span>
+</div>
+<div class="flex justify-between items-center border-b border-[#2A2E37] pb-sm">
+<div class="flex items-center gap-md">
+<div class="w-2 h-2 rounded-full bg-surface-variant"></div>
+<span class="font-body-md text-body-md text-on-secondary-container">Used This Month</span>
+</div>
+<span class="font-body-md text-body-md text-on-secondary-container">2</span>
+</div>
+</div>
+<button class="w-full bg-transparent border border-primary text-primary font-label-caps text-label-caps py-md rounded flex items-center justify-center gap-sm btn-glow hover:bg-primary/5 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                    ISSUE GUEST PASS
+                </button>
+</div>
+<!-- Recent Activity / Info (Spans full on mobile, half on desktop) -->
+<div class="md:col-span-6 bg-[#1A1D24] border border-[#2A2E37] rounded-lg p-lg flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-xl">Recent Activity</span>
+<div class="flex-1 space-y-lg overflow-y-auto pr-sm" style="scrollbar-width: thin; scrollbar-color: #2A2E37 transparent;">
+<div class="flex items-start gap-md">
+<div class="bg-surface-container-low rounded p-2 border border-[#2A2E37] mt-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">fitness_center</span>
+</div>
+<div>
+<p class="font-body-md text-body-md">Strength Conditioning</p>
+<p class="font-label-caps text-label-caps text-on-secondary-container mt-xs">TODAY, 06:30 AM</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="bg-surface-container-low rounded p-2 border border-[#2A2E37] mt-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">local_bar</span>
+</div>
+<div>
+<p class="font-body-md text-body-md">Fuel Bar Purchase</p>
+<p class="font-label-caps text-label-caps text-on-secondary-container mt-xs">YESTERDAY, 08:15 AM</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="bg-surface-container-low rounded p-2 border border-[#2A2E37] mt-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">spa</span>
+</div>
+<div>
+<p class="font-body-md text-body-md">Recovery Session</p>
+<p class="font-label-caps text-label-caps text-on-secondary-container mt-xs">OCT 12, 17:00 PM</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface dark:bg-surface border-t border-surface-variant flex justify-around items-center h-20 px-margin-mobile md:hidden">
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-50 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-50 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-caps text-label-caps">Booking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-50 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="local_bar">local_bar</span>
+<span class="font-label-caps text-label-caps">Fuel Bar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="insights" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-label-caps text-label-caps">Analytics</span>
+</a>
+</nav>
+</body></html>

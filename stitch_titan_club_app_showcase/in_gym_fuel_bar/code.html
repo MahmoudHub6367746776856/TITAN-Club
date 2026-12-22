@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fuel Bar - Titan Club</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#111317",
+                        "on-primary-fixed-variant": "#5d4201",
+                        "on-secondary": "#2d3038",
+                        "on-secondary-container": "#b3b5be",
+                        "surface-variant": "#333539",
+                        "tertiary-fixed": "#dfe2ee",
+                        "secondary-container": "#44474f",
+                        "surface-bright": "#37393e",
+                        "on-tertiary": "#2c3039",
+                        "primary-fixed": "#ffdea5",
+                        "secondary": "#c4c6d0",
+                        "tertiary-fixed-dim": "#c3c6d2",
+                        "inverse-on-surface": "#2f3035",
+                        "surface-container-low": "#1a1c20",
+                        "on-tertiary-fixed": "#181c24",
+                        "primary-fixed-dim": "#e9c176",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#d1c5b4",
+                        "surface-dim": "#111317",
+                        "on-secondary-fixed-variant": "#44474f",
+                        "tertiary": "#c3c6d2",
+                        "background": "#111317",
+                        "surface-tint": "#e9c176",
+                        "tertiary-container": "#a2a5b0",
+                        "outline": "#9a8f80",
+                        "primary": "#e9c176",
+                        "inverse-surface": "#e2e2e8",
+                        "secondary-fixed": "#e0e2ec",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#775a19",
+                        "on-surface": "#e2e2e8",
+                        "on-primary": "#412d00",
+                        "surface-container": "#1e2024",
+                        "secondary-fixed-dim": "#c4c6d0",
+                        "on-primary-fixed": "#261900",
+                        "surface-container-high": "#282a2e",
+                        "on-tertiary-fixed-variant": "#434750",
+                        "surface-container-lowest": "#0c0e12",
+                        "on-primary-container": "#4e3700",
+                        "on-background": "#e2e2e8",
+                        "on-secondary-fixed": "#191c22",
+                        "primary-container": "#c5a059",
+                        "on-error": "#690005",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#4e4639",
+                        "on-tertiary-container": "#373b44",
+                        "surface-container-highest": "#333539"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "xl": "40px",
+                        "unit": "4px",
+                        "md": "16px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Sora"],
+                        "data-point": ["Sora"],
+                        "display-lg-mobile": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "label-caps": ["Sora"],
+                        "body-lg": ["Sora"],
+                        "body-md": ["Sora"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "data-point": ["20px", { "lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-variant');
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline-variant');
+        }
+
+        .glass-card {
+            background: rgba(26, 29, 36, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid theme('colors.surface-variant');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32 pt-24 font-body-md">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary font-headline-md text-headline-md font-display-lg-mobile text-display-lg-mobile uppercase tracking-widest text-primary fixed top-0 w-full z-50 bg-surface-container-low flat no shadows flex items-center justify-between px-margin-mobile py-sm w-full md:px-margin-desktop md:py-md">
+<div class="flex items-center gap-md">
+<!-- Leading Avatar -->
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-surface-variant shrink-0">
+<img class="w-full h-full object-cover" data-alt="A macro shot of a sleek, dark metallic gym membership card reflecting a single beam of high-end studio lighting. The aesthetic is ultra-luxurious, moody, and minimalistic, utilizing a strict black and subtle dark grey palette with a hint of gold rim light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEQCaQoucUn8VEDaGp7Xr33t4zLghn2WXcywtzExnJsNjTGLlXXBU74OdNF7BAWUaFpIsTp2tacJDhwepkMhPJBIEGJ4RwP_BOmEDyA_GHur6u55ABmKMWhcZObinxZHGn7kV4xH2HqI_JC-_D-21avMjdHuxuG81d9HHSL1kYe-0cGHxH2DOaG7XL_K8K0VFMMhZhZvvi7isGDiSKaG7IMkFaeiritKxIpwEv0Fus8DLJ2mLG5bS_SQ"/>
+</div>
+<span class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg font-bold text-primary tracking-[0.1em] uppercase">TITAN CLUB</span>
+</div>
+<!-- Trailing Icon -->
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity active:scale-95 transition-transform text-on-surface-variant hover:text-primary hover:bg-surface-container-high">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop space-y-xl md:space-y-24">
+<!-- Active Order Status -->
+<section class="mt-md">
+<div class="glass-card rounded-xl p-md flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Active Order</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<p class="font-body-md text-body-md text-on-surface-variant">Titanium Isolate Shake</p>
+<p class="font-label-caps text-label-caps text-on-surface opacity-70">Ready post-workout in 10 mins</p>
+</div>
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest overflow-hidden border border-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A close-up studio shot of a sleek, matte black protein shaker bottle with a subtle gold logo. It sits on a dark, textured slate surface. Lighting is dramatic and directional, highlighting condensation drops on the bottle. High-end athletic opulence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCc6ANCXjjVHDqhbWqokfK7Hb_OLXhhGW4EVmLmrwTvTzvsLtzugK4m1dEJGsUbNqmVTiRSfj9q3vNVpx8xVCDV9zrkzOVtGWxt-n5FPBW1BpFajJrwqZFagF0LMLJQrpQo5Wimp-AszZ4NvTYJoKpdefBc5lp6oxDEMvvEElA8bH1kF8IAUoLixDOOvQqM5j5YUrv68GVp1Elt8710OPlmfhg18L2XQdnjwHTLIeLnMIJkTqMQvGXeg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Category Nav (Horizontal Scroll) -->
+<section>
+<div class="flex gap-sm overflow-x-auto pb-sm scrollbar-hide">
+<button class="px-md py-sm rounded-full bg-primary text-on-primary font-label-caps text-label-caps whitespace-nowrap">Pre-Workout</button>
+<button class="px-md py-sm rounded-full border border-surface-variant text-on-surface hover:border-primary hover:text-primary transition-colors font-label-caps text-label-caps whitespace-nowrap">Protein Shakes</button>
+<button class="px-md py-sm rounded-full border border-surface-variant text-on-surface hover:border-primary hover:text-primary transition-colors font-label-caps text-label-caps whitespace-nowrap">Recovery Smoothies</button>
+<button class="px-md py-sm rounded-full border border-surface-variant text-on-surface hover:border-primary hover:text-primary transition-colors font-label-caps text-label-caps whitespace-nowrap">Hydration</button>
+</div>
+</section>
+<!-- Bento Grid Catalog -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Item 1 (Featured) -->
+<article class="bg-[#1A1D24] border border-[#2A2E37] rounded-xl overflow-hidden group hover:border-primary/50 transition-colors md:col-span-2 md:row-span-2 flex flex-col md:flex-row">
+<div class="h-48 md:h-auto md:w-1/2 relative bg-surface-container-lowest">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A dramatically lit, minimalist studio product shot of a matte black container of pre-workout powder. The container has elegant gold foil typography. It rests on a glossy dark surface reflecting its shape. The background is a seamless deep charcoal grey. High-end luxury supplement aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARgFnx-Gsec7aCRk5jgN8IBJtcISD47F1WD4_UbunFg6wPKfJBlWgFXpRQ3GEnfpWCY-8hsf9eyJNRQmWAAE5uRMbH5kxjyEedIi-VWWJvwihYpFRXrwSEqCBu22_aWzw7DhvZrv0dAu1wKI9TSx1mJxQsNeMuho8JR3o3cgcXo_V6hn0QBTqoeiluo3rWr-0BKOV4hMQax4lTLgD-0JXEF1uFQw4CmUP6a_J2mU_LC8lQzUk_7jGPSQ"/>
+<div class="absolute top-sm left-sm bg-primary/10 border border-primary/30 text-primary font-label-caps text-label-caps px-2 py-1 rounded-sm backdrop-blur-sm">
+                        SIGNATURE
+                    </div>
+</div>
+<div class="p-lg flex flex-col justify-between md:w-1/2">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Obsidian Pre-Ignite</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md line-clamp-3">High-stimulant, clean energy matrix designed for intense hypertrophy sessions. Features patented nitric oxide boosters.</p>
+<div class="flex gap-sm mb-lg">
+<span class="font-label-caps text-label-caps text-secondary-container bg-surface-container px-2 py-1 rounded-sm">200mg Caffeine</span>
+<span class="font-label-caps text-label-caps text-secondary-container bg-surface-container px-2 py-1 rounded-sm">Citrulline</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="font-data-point text-data-point text-on-surface">$12.00</span>
+<button class="w-10 h-10 rounded-full bg-primary/10 border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Item 2 -->
+<article class="bg-[#1A1D24] border border-[#2A2E37] rounded-xl overflow-hidden group hover:border-primary/50 transition-colors flex flex-col">
+<div class="h-48 relative bg-surface-container-lowest">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A pristine glass featuring a vibrant, deep purple recovery smoothie. It sits on a matte black stone coaster. The background is a dark, out-of-focus gym interior with subtle warm accent lighting. Luxury wellness aesthetic, clean and appetizing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD52C7qlDwljj7lYVQl3mpuo43u5HkOiPbdkoxrk1FobOvUOy7vmngMro4HTs2PefrtwIayO9AZZKPX-wTnh4AyEv1DNImTj2Y5IA6HniD-TKiNBT-8_XFvMVk93vYtJyI2fnv-kolaDUDxduHhQSvB_n6wZFkQ5_SfInQbk7SMwYeDdThiu5rGuVUV6d6VVvxcArDtQPwS1DtwlMWwrwL-ZhRAP_HguB_OOVs80Q58u_hNElWu6g68Iw"/>
+</div>
+<div class="p-md flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface mb-xs">Açai Cellular Repair</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-md line-clamp-2">Antioxidant-rich recovery blend.</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-data-point text-data-point text-on-surface">$14.00</span>
+<button class="w-10 h-10 rounded-full bg-primary/10 border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Item 3 -->
+<article class="bg-[#1A1D24] border border-[#2A2E37] rounded-xl overflow-hidden group hover:border-primary/50 transition-colors flex flex-col">
+<div class="h-48 relative bg-surface-container-lowest">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A clear, sleek bottle of amber-colored intra-workout hydration fluid. It is photographed against a completely black background with a single rim light highlighting the liquid's clarity and the bottle's elegant, minimalist label. High-performance aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF6lZsB28juNJa_H_423P7z7Q68AkpXKidDmWIn-up1n26MFfPuIFPfQTT2_kFw7JkgMBIXZIWGfs-dsue_8onnh25FQselsJLicDYkbOMNlBCjVED4SZ8_9E3Lbu4ePghmwED98ciGRAe_4oiyzshi4PW4KeoRLKpxzhwq3mxKuwGz4IGE12h5EnD6oLr202-R6UAI5fioqQUdM3BtdlhipHKxMN6T6hskQzkxFxlhCK9t5pmNXbEhA"/>
+</div>
+<div class="p-md flex flex-col flex-grow justify-between">
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface mb-xs">Liquid Gold EAA</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-md line-clamp-2">Essential amino acids for endurance.</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-data-point text-data-point text-on-surface">$9.00</span>
+<button class="w-10 h-10 rounded-full bg-primary/10 border border-primary text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface dark:bg-surface text-primary dark:text-primary font-label-caps text-label-caps font-display-lg text-display-lg text-primary fixed bottom-0 w-full z-50 bg-surface-container flat no shadows flex justify-around items-center h-20 px-margin-mobile border-t-0 border-surface-variant shadow-[0_-4px_24px_rgba(0,0,0,0.5)] md:hidden">
+<!-- Dashboard (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-50 hover:text-primary transition-colors active:scale-90 duration-200 w-full h-full" href="#">
+<span class="material-symbols-outlined mb-xs" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="text-[10px]">Dashboard</span>
+</a>
+<!-- Booking (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-50 hover:text-primary transition-colors active:scale-90 duration-200 w-full h-full" href="#">
+<span class="material-symbols-outlined mb-xs" style="font-variation-settings: 'FILL' 0;">calendar_month</span>
+<span class="text-[10px]">Booking</span>
+</a>
+<!-- Fuel Bar (Active) -->
+<a class="flex flex-col items-center justify-center text-primary hover:text-primary transition-colors active:scale-90 duration-200 w-full h-full" href="#">
+<span class="material-symbols-outlined mb-xs" style="font-variation-settings: 'FILL' 1;">local_bar</span>
+<span class="text-[10px]">Fuel Bar</span>
+</a>
+<!-- Analytics (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-secondary-container opacity-50 hover:text-primary transition-colors active:scale-90 duration-200 w-full h-full" href="#">
+<span class="material-symbols-outlined mb-xs" style="font-variation-settings: 'FILL' 0;">insights</span>
+<span class="text-[10px]">Analytics</span>
+</a>
+</nav>
+</body></html>
